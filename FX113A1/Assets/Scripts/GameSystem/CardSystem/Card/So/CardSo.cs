@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System;
 using GameSystem.CardSystem.Card.Enum;
-using GameSystem.CardSystem.Effect.impact;
+using GameSystem.CardSystem.Effect.EffectTemplate;
 using UnityEngine;
 
 namespace GameSystem.CardSystem.Card.So

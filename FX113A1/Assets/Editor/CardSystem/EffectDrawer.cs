@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
 using GameSystem.CardSystem.Effect.Condition;
-using GameSystem.CardSystem.Effect.impact;
-using GameSystem.CardSystem.Effect.impact.CardEffects;
+using GameSystem.CardSystem.Effect.EffectTemplate;
+using GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;

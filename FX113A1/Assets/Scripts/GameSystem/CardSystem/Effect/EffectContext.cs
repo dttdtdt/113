@@ -1,16 +1,15 @@
 using System.Collections.Generic;
 using GameSystem.BattleSystem.Enum;
 using JetBrains.Annotations;
-using GameSystem.CardSystem.Effect.Utils;
-using GameSystem.GameSystem.BattleSystem.Turn;
+using GameSystem.CardSystem.Effect.Attributes;
+using GameSystem.BattleSystem.Turn;
 
 namespace GameSystem.CardSystem.Effect
 {
     public class EffectContext
     {
         [CanBeNull] public object Caster { get; set; }
-        [CanBeNull] public List<object> Target { get; set; } = new();
-
+        [CanBeNull] public List<object> Targets { get; set; } = new();
 
         // 本次执行的数值快照；null 表示未提供，0 仍是有效值。
         public float? Amount { get; set; }

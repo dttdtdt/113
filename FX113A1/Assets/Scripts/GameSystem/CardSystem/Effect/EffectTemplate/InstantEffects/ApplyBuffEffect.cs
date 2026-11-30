@@ -1,10 +1,12 @@
-﻿using System;
-using GameSystem.CardSystem.Effect.EffectTemplate.CardEffects.Enum;
+using System;
+using GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects.Enum;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace GameSystem.CardSystem.Effect.impact.CardEffects
+namespace GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects
 {
     [Serializable]
+    [MovedFrom("GameSystem.CardSystem.Effect.EffectTemplate.CardEffects")]
     public class ApplyBuffEffect : InstantEffect
     {
         public override CardEffect EffectKind => CardEffect.ApplyBuff;

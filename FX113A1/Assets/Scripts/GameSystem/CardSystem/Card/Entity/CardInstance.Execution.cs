@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using GameSystem.CardSystem.Effect;
-using GameSystem.CardSystem.Effect.impact;
-using GameSystem.CardSystem.Effect.Trigger.Manager;
-using GameSystem.GameSystem.BattleSystem.Turn;
+using GameSystem.CardSystem.Effect.EffectTemplate;
+using GameSystem.CardSystem.Effect.Trigger;
+using GameSystem.BattleSystem.Turn;
 
 namespace GameSystem.CardSystem.Card.Entity
 {
@@ -48,7 +48,7 @@ namespace GameSystem.CardSystem.Card.Entity
                 var context = new EffectContext
                 {
                     Caster = caster,
-                    Target = registeredTargets == null ? null : new List<object>(registeredTargets),
+                    Targets = registeredTargets == null ? null : new List<object>(registeredTargets),
                     TurnContext = CopyTurnContext(turnSnapshot),
                     Trigger = turnSnapshot?.TriggerTurn,
                 };

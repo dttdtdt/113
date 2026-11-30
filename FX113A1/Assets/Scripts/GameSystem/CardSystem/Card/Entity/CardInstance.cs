@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using GameSystem.CardSystem.Card.So;
-using GameSystem.CardSystem.Effect.impact;
-using GameSystem.CardSystem.Effect.Utils;
+using GameSystem.CardSystem.Effect.EffectTemplate;
+using GameSystem.CardSystem.Effect.Attributes;
 
 namespace GameSystem.CardSystem.Card.Entity
 {

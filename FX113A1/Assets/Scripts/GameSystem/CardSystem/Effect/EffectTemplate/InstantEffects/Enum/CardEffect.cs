@@ -1,4 +1,4 @@
-﻿namespace GameSystem.CardSystem.Effect.EffectTemplate.CardEffects.Enum
+namespace GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects.Enum
 {
     public enum CardEffect
     {

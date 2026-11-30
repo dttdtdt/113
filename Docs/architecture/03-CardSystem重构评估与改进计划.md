@@ -28,6 +28,10 @@
 
 工厂、牌堆、UI 和演示入口已迁移到 CardInstance。partial 文件分别组织配置展示信息、费用、即时效果、扳机效果和执行入口，调用方可以直接读取 CardName、Cost 等属性。
 
+创建入口已按职责更名为 [CardFactory](../../FX113A1/Assets/Scripts/GameSystem/CardSystem/Card/Factory/CardFactory.cs)，目录与命名空间同步归入 Card/Factory。效果模板命名空间已与 EffectTemplate 目录统一，并为旧命名空间的具体效果和 BuffSo 添加 MovedFrom 迁移标记。无调用方的空 EventBus 已移除。
+
+具体即时效果统一放在 Effect/EffectTemplate/InstantEffects，数值对象放在 Effect/Attributes，TriggerManager 与 EffectTriggerInstance 同置于 Effect/Trigger。目录调整同步迁移命名空间和调用引用，并保留移动文件及目录的 Unity GUID。
+
 partial 是同一个类的源码组织方式；CardInstance 仍需限制在卡牌自身数据与效果执行组织职责内，避免继续承担整个战斗流程。
 
 ### 2.2 效果配置语义明确
@@ -57,7 +61,7 @@ CardSo
 
 ### 2.4 变化通知覆盖直接数值修改
 
-[EffectAttributeData](../../FX113A1/Assets/Scripts/GameSystem/CardSystem/Effect/Utils/EffectAttributeData.cs) 修改基础值、加算、乘算或重置后发布 Changed。CardInstance 将其转为 DataChanged，UI 订阅实例刷新。
+[EffectAttributeData](../../FX113A1/Assets/Scripts/GameSystem/CardSystem/Effect/Attributes/EffectAttributeData.cs) 修改基础值、加算、乘算或重置后发布 Changed。CardInstance 将其转为 DataChanged，UI 订阅实例刷新。
 
 因此直接通过即时效果或扳机三元组修改计算器，也能触发卡牌通知。设置费用与批量重置会合并通知，在最终状态完成后刷新。
 
@@ -127,6 +131,7 @@ UseCard
 [EffectContext](../../FX113A1/Assets/Scripts/GameSystem/CardSystem/Effect/EffectContext.cs) 保留施法者、目标和可选数据：
 
 - Amount 为 float?，表示本次执行数值。
+- Targets 保存目标列表，使用复数名称；每个效果独立复制列表，实体本身仍保留原引用。
 - DurationTurns、IntervalTurns 为 int?，表示本次读取的触发规则数值。
 - TurnContext 提供注册或当前触发时的回合信息。
 - TriggerData 为可空命名三元组，用于注册时传递运行计算器。
@@ -163,7 +168,7 @@ CardInstance.GetBaseAmount 及其具体效果类型 switch 已移除。独立即
 
 ### 5.2 管理器生命周期
 
-[TriggerManager](../../FX113A1/Assets/Scripts/GameSystem/CardSystem/Effect/Trigger/Manager/TriggerManager.cs) 为普通类，通过静态入口访问当前关卡实例：
+[TriggerManager](../../FX113A1/Assets/Scripts/GameSystem/CardSystem/Effect/Trigger/TriggerManager.cs) 为普通类，通过静态入口访问当前关卡实例：
 
 ```text
 关卡开始 → Initialize → 清理旧状态并创建新实例

@@ -1,7 +1,7 @@
 using System;
-using GameSystem.CardSystem.Effect.EffectTemplate.CardEffects.Enum;
+using GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects.Enum;
 
-namespace GameSystem.CardSystem.Effect.impact
+namespace GameSystem.CardSystem.Effect.EffectTemplate
 {
     /// <summary>
     /// 即时生效的效果

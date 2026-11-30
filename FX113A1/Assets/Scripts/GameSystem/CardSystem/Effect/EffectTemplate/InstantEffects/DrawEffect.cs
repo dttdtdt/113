@@ -1,11 +1,13 @@
-﻿using System;
+using System;
 using GameSystem.CardSystem.Deck.Enum;
-using GameSystem.CardSystem.Effect.EffectTemplate.CardEffects.Enum;
+using GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects.Enum;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace GameSystem.CardSystem.Effect.impact.CardEffects
+namespace GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects
 {
     [Serializable]
+    [MovedFrom("GameSystem.CardSystem.Effect.EffectTemplate.CardEffects")]
     public class DrawEffect : InstantEffect
     {
         public override CardEffect EffectKind => CardEffect.DrawCard;

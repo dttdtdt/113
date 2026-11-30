@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using GameSystem.CardSystem.Card.Manager;
+using GameSystem.CardSystem.Card.Factory;
 using GameSystem.CardSystem.Card.So;
 using GameSystem.UISystem.UIBound;
 using TMPro;
@@ -44,7 +44,7 @@ namespace GameSystem.Utils.Text
         public void SpawnCard()
         {
             if (testCard == null || manager == null || views.Count >= maxVisibleCards) return;
-            var view = manager.CreateCard(CardManager.CreateCard(testCard));
+            var view = manager.CreateCard(CardFactory.CreateCard(testCard));
             if (view != null) views.Add(view);
             UpdateControls();
         }

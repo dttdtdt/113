@@ -1,4 +1,4 @@
-﻿namespace GameSystem.CardSystem.Effect.impact
+﻿namespace GameSystem.CardSystem.Effect.EffectTemplate
 {
     public interface IEffect
     {

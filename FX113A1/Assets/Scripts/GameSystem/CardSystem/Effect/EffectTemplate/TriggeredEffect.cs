@@ -1,16 +1,17 @@
-﻿using System;
+using System;
 using GameSystem.CardSystem.Effect.Condition;
 using GameSystem.CardSystem.Effect.Trigger;
-using GameSystem.CardSystem.Effect.Trigger.Manager;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace GameSystem.CardSystem.Effect.impact
+namespace GameSystem.CardSystem.Effect.EffectTemplate
 {
     /// <summary>
     /// 扳机效果携带：在满足条件时触发的效果
     /// 把触发条件和效果组合在一起，执行效果时把效果注册到触发管理器中
     /// </summary>
     [Serializable]
+    [MovedFrom("GameSystem.CardSystem.Effect.impact")]
     public class TriggeredEffect : IEffect
     {
         [SerializeField] private TriggerCondition triggerCondition;

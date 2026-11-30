@@ -1,56 +1,54 @@
-﻿using System;
+using System;
 
-namespace GameSystem.CardSystem.Effect.Utils
+namespace GameSystem.CardSystem.Effect.Attributes
 {
     public class EffectAttributeData
     {
-        private float baseValue;
+        private float _baseValue;
+        private float _additiveBonus;
+        private float _multiplier = 1f;
 
         public event Action Changed;
 
         public float BaseValue
         {
-            get => baseValue;
+            get => _baseValue;
             set
             {
-                if (baseValue.Equals(value)) return;
-                baseValue = value;
+                if (_baseValue.Equals(value)) return;
+                _baseValue = value;
                 Changed?.Invoke();
             }
         }
-        private float AMall;
-        private float MDall;
 
         public EffectAttributeData(float value)
         {
-            baseValue = value;
-            AMall = 0.0f;
-            MDall = 1.0f;
+            _baseValue = value;
         }
 
         public void AddBonus(float value)
         {
             if (value == 0f) return;
-            AMall += value;
+            _additiveBonus += value;
             Changed?.Invoke();
         }
 
         public void MultiplyBonus(float value)
         {
             if (value == 1f) return;
-            MDall *= value;
+            _multiplier *= value;
             Changed?.Invoke();
         }
 
         public void Reset()
         {
-            if (AMall == 0f && MDall == 1f) return;
-            AMall = 0.0f;
-            MDall = 1.0f;
+            if (_additiveBonus == 0f && _multiplier == 1f) return;
+            _additiveBonus = 0.0f;
+            _multiplier = 1.0f;
             Changed?.Invoke();
         }
 
-        public float CurrentValue => (BaseValue + AMall) * MDall;
+        public float CurrentValue => (BaseValue + _additiveBonus) * _multiplier;
         
         public EffectAttributeData Snapshot()
         {

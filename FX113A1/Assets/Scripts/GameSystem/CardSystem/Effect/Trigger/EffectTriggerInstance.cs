@@ -1,9 +1,9 @@
  using System;
 using System.Collections.Generic;
 using GameSystem.CardSystem.Effect.Condition;
-using GameSystem.CardSystem.Effect.impact;
-using GameSystem.CardSystem.Effect.Utils;
-using GameSystem.GameSystem.BattleSystem.Turn;
+using GameSystem.CardSystem.Effect.EffectTemplate;
+using GameSystem.CardSystem.Effect.Attributes;
+using GameSystem.BattleSystem.Turn;
 
 namespace GameSystem.CardSystem.Effect.Trigger
 {
@@ -82,7 +82,7 @@ namespace GameSystem.CardSystem.Effect.Trigger
             Context = new EffectContext
             {
                 Caster = context.Caster,
-                Target = context.Target == null ? null : new List<object>(context.Target),
+                Targets = context.Targets == null ? null : new List<object>(context.Targets),
                 Trigger = TriggerCondition.TriggerTurn,
                 Amount = context.Amount,
                 DurationTurns = context.DurationTurns,

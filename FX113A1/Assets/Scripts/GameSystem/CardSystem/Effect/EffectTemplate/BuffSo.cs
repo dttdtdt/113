@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using System;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-namespace GameSystem.CardSystem.Effect.impact
+namespace GameSystem.CardSystem.Effect.EffectTemplate
 {
     [CreateAssetMenu(fileName = "Buff", menuName = "GameSystem/Buff")]
+    [MovedFrom("GameSystem.CardSystem.Effect.impact")]
     public class BuffSo : ScriptableObject
     {
         [SerializeField] private string buffName;

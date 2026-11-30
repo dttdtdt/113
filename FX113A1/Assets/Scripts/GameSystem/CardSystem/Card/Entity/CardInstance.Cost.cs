@@ -1,4 +1,4 @@
-using GameSystem.CardSystem.Effect.Utils;
+using GameSystem.CardSystem.Effect.Attributes;
 
 namespace GameSystem.CardSystem.Card.Entity
 {

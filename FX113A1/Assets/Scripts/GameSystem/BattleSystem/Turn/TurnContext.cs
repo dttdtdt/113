@@ -1,6 +1,6 @@
 ﻿using GameSystem.BattleSystem.Enum;
 
-namespace GameSystem.GameSystem.BattleSystem.Turn
+namespace GameSystem.BattleSystem.Turn
 {
     public class TurnContext
     {

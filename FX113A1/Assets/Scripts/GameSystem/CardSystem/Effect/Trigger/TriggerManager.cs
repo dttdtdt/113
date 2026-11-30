@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using GameSystem.BattleSystem.Enum;
 using System;
-using GameSystem.GameSystem.BattleSystem.Turn;
+using GameSystem.BattleSystem.Turn;
 using UnityEngine;
 
-namespace GameSystem.CardSystem.Effect.Trigger.Manager
+namespace GameSystem.CardSystem.Effect.Trigger
 {
     public class TriggerManager
     {
