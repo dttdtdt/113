@@ -1,4 +1,4 @@
-using GameSystem.CardSystem.Card.Mono;
+using GameSystem.CardSystem.Card.Entity;
 using GameSystem.CardSystem.Deck.DeckData;
 using UnityEngine;
 using CardDeck = GameSystem.CardSystem.Deck.DeckData.Deck;
@@ -11,7 +11,7 @@ namespace GameSystem.CardSystem.Deck.Manager
         public void DrawCardFromDeck(CardDeck deck1, CardDeck deck2)
             => TakeCardFromDeck(deck1, deck2, (deck2?.Count ?? 0) - 1);
 
-        public void AddCard(CardDeck deck, CardMono card) => deck?.AddToDeck(card);
+        public void AddCard(CardDeck deck, CardInstance card) => deck?.AddToDeck(card);
         public void DeleteCard(CardDeck deck, int index) => deck?.DeleteCard(index);
 
         public void TakeCardFromDeck(CardDeck deck1, CardDeck deck2, int index)

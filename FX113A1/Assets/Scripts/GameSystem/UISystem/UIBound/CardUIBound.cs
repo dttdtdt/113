@@ -1,4 +1,4 @@
-using GameSystem.CardSystem.Card.Mono;
+using GameSystem.CardSystem.Card.Entity;
 using GameSystem.Utils;
 using TMPro;
 using UnityEngine;
@@ -13,10 +13,10 @@ namespace GameSystem.UISystem.UIBound
         [SerializeField] private UnityEngine.UI.RawImage picture;
         [SerializeField] private TMP_Text cardDescription;
         [SerializeField] private TMP_Text cardClass;
-        private CardMono data;
+        private CardInstance data;
         private bool subscribed;
 
-        public CardMono Data
+        public CardInstance Data
         {
             get => data;
             set
@@ -47,15 +47,14 @@ namespace GameSystem.UISystem.UIBound
 
         public void Refresh()
         {
-            var info = data?.GetBaseCardInfo();
-            if (labelName != null) labelName.text = info != null ? info.GetCardName() ?? "" : "";
-            if (cost != null) cost.text = data != null ? data.GetCardData().GetCost().ToString() : "";
-            if (cardDescription != null) cardDescription.text = info != null ? StringMontage.Montage(info.GetDescription()) : "";
-            if (cardClass != null) cardClass.text = info != null ? TypeName(info.GetCardType()) : "";
-            if (cardColor != null) cardColor.color = info != null ? CardOccupationToColor.Get(info.GetOccupation()) : Color.gray;
+            if (labelName != null) labelName.text = data?.CardName ?? "";
+            if (cost != null) cost.text = data != null ? data.Cost.ToString() : "";
+            if (cardDescription != null) cardDescription.text = data != null ? StringMontage.Montage(data.Description) : "";
+            if (cardClass != null) cardClass.text = data != null ? TypeName(data.CardType) : "";
+            if (cardColor != null) cardColor.color = data != null ? CardOccupationToColor.Get(data.Occupation) : Color.gray;
             if (picture != null)
             {
-                picture.texture = info != null ? info.GetCardImage() : null;
+                picture.texture = data?.CardImage;
                 picture.enabled = picture.texture != null;
             }
         }

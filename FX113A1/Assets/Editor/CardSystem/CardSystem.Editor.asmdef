@@ -1,0 +1,6 @@
+{
+    "name": "CardSystem.Editor",
+    "rootNamespace": "GameSystem.CardSystem.Editor",
+    "references": ["GameSystem"],
+    "includePlatforms": ["Editor"]
+}

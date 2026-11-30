@@ -47,11 +47,16 @@ namespace GameSystem.Editor
             if (template == null)
             {
                 template = ScriptableObject.CreateInstance<CardSo>();
-                template.SetCardName("基础打击");
-                template.SetCost(2);
-                template.SetOccupation(CardOccupation.Warrior);
-                template.SetCardType(CardType.Normal);
-                template.SetDescription(new List<string> { "造成 6 点伤害。", "练习挥击，寻找敌人的破绽。" });
+                var config = new SerializedObject(template);
+                config.FindProperty("cardName").stringValue = "基础打击";
+                config.FindProperty("cost").intValue = 2;
+                config.FindProperty("occupation").intValue = (int)CardOccupation.Warrior;
+                config.FindProperty("cardType").intValue = (int)CardType.Normal;
+                var description = config.FindProperty("description");
+                description.arraySize = 2;
+                description.GetArrayElementAtIndex(0).stringValue = "造成 6 点伤害。";
+                description.GetArrayElementAtIndex(1).stringValue = "练习挥击，寻找敌人的破绽。";
+                config.ApplyModifiedPropertiesWithoutUndo();
                 AssetDatabase.CreateAsset(template, Root + "/TrainingStrike.asset");
             }
 

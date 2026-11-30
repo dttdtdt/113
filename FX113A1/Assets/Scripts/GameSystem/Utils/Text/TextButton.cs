@@ -53,7 +53,7 @@ namespace GameSystem.Utils.Text
         {
             if (views.Count == 0) return;
             var card = views[views.Count - 1].Data;
-            card.SetCost(Mathf.Max(0, card.GetCardData().GetCost() - 1));
+            card.SetCost(Mathf.Max(0, card.Cost - 1));
             UpdateControls();
         }
 
@@ -71,7 +71,7 @@ namespace GameSystem.Utils.Text
             if (countLabel != null) countLabel.text = $"场上卡牌  {views.Count} / {maxVisibleCards}";
             if (spawnButton != null) spawnButton.interactable = testCard != null && manager != null && views.Count < maxVisibleCards;
             if (returnButton != null) returnButton.interactable = views.Count > 0;
-            if (costButton != null) costButton.interactable = views.Count > 0 && views[views.Count - 1].Data.GetCardData().GetCost() > 0;
+            if (costButton != null) costButton.interactable = views.Count > 0 && views[views.Count - 1].Data.Cost > 0;
         }
     }
 }

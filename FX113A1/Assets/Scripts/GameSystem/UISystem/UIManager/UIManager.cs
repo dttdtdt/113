@@ -1,4 +1,4 @@
-using GameSystem.CardSystem.Card.Mono;
+using GameSystem.CardSystem.Card.Entity;
 using GameSystem.UISystem.UIBound;
 using UnityEngine;
 
@@ -9,7 +9,7 @@ namespace GameSystem.UISystem.UIManager
         [SerializeField] private UIPool cardPool;
         public int ActiveCount => cardPool != null ? cardPool.ActiveCount : 0;
 
-        public CardUIBound CreateCard(CardMono card)
+        public CardUIBound CreateCard(CardInstance card)
         {
             if (card == null || cardPool == null) return null;
             var view = cardPool.Get();

@@ -1,14 +1,14 @@
 using System;
 using GameSystem.CardSystem.Card.So;
-using GameSystem.CardSystem.Card.Mono;
+using GameSystem.CardSystem.Card.Entity;
 
 namespace GameSystem.CardSystem.Card.Manager
 {
     public static class CardManager
     {
-        public static CardMono CreateCard(CardSo cardso)
+        public static CardInstance CreateCard(CardSo cardso)
         {
-            CardMono card = new CardMono(cardso);
+            CardInstance card = new CardInstance(cardso);
             return card;
         }
     }
