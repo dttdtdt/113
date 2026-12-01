@@ -9,6 +9,8 @@ namespace GameSystem.CardSystem.Card.So
     [CreateAssetMenu(fileName = "Card", menuName = "GameSystem/Card")]
     public class CardSo : ScriptableObject
     {
+        [SerializeField, Tooltip("固定的卡牌模板 ID，例如 1001_1。手动配置、区分大小写，不随名称或路径变化。")]
+        private string cardId = string.Empty;
         [SerializeField] private string cardName;
         [SerializeField] private Texture2D cardImage;
         [SerializeField] private CardType cardType;
@@ -19,6 +21,9 @@ namespace GameSystem.CardSystem.Card.So
         [SerializeReference] private List<IEffect> effects = new();
         [SerializeField] private List<string> description = new();
         [SerializeField] private bool temp;
+
+        // 模板标识；同一模板创建的所有卡牌实例共享此 ID。
+        public string CardId => cardId;
 
         public string CardName => cardName;
 

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using GameSystem.BattleSystem.Enum;
 using System;
 using GameSystem.BattleSystem.Turn;
-using UnityEngine;
 
 namespace GameSystem.CardSystem.Effect.Trigger
 {
@@ -12,27 +11,13 @@ namespace GameSystem.CardSystem.Effect.Trigger
 
         private Guid _dispatchToken = Guid.NewGuid();
 
-        public static TriggerManager Instance
-        {
-            get
-            {
-                if (_instance == null)
-                {
-                    // TODO 以后可以添加报错提示
-                    Debug.LogError("TriggerManager instance is not initialized.");
-                    return null;
-                }
-                return _instance;
-            }
-        }
+        public static TriggerManager Instance => _instance
+            ?? throw new InvalidOperationException("TriggerManager 尚未初始化，请先调用 Initialize。");
+
+        // 执行期间切关或清理时，用于取消持有旧管理器引用的批次。
+        internal bool IsCurrent => ReferenceEquals(_instance, this);
 
         private readonly Dictionary<TriggerTurn, List<EffectTriggerInstance>> _handlers = new();
-
-        public static bool TryGetInstance(out TriggerManager manager)
-        {
-            manager = _instance;
-            return manager != null;
-        }
 
         private TriggerManager()
         {

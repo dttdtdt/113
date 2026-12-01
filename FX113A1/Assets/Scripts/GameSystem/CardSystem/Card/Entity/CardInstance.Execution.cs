@@ -32,7 +32,7 @@ namespace GameSystem.CardSystem.Card.Entity
                             || data.intervalTurns == null || data.instantEffectAmount == null
                             || (triggered.TriggerCondition.DurationTurns != -1 && data.durationTurns == null))
                             return false;
-                        if (manager == null && !TriggerManager.TryGetInstance(out manager)) return false;
+                        manager ??= TriggerManager.Instance;
                         break;
                     default:
                         return false;
@@ -42,8 +42,7 @@ namespace GameSystem.CardSystem.Card.Entity
             foreach (var effect in effects)
             {
                 // 卡牌执行期间若切关，不把旧卡牌剩余的扳机注册到新管理器。
-                if (manager != null && (!TriggerManager.TryGetInstance(out var currentManager)
-                    || !ReferenceEquals(manager, currentManager))) return false;
+                if (manager != null && !manager.IsCurrent) return false;
 
                 var context = new EffectContext
                 {

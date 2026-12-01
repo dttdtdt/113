@@ -39,7 +39,7 @@ namespace GameSystem.CardSystem.Effect.EffectTemplate
             var data = context.TriggerData.Value;
             if (data.intervalTurns == null || data.instantEffectAmount == null
                 || (triggerCondition.DurationTurns != -1 && data.durationTurns == null)) return false;
-            if (!TriggerManager.TryGetInstance(out var manager)) return false;
+            var manager = TriggerManager.Instance;
 
             var instance = new EffectTriggerInstance(context.TurnContext, this, data, context);
             return manager.Subscribe(instance);
