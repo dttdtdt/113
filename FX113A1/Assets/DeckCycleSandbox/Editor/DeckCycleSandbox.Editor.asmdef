@@ -1,0 +1,5 @@
+{
+  "name": "DeckCycleSandbox.Editor",
+  "references": ["GameSystem", "DeckCycleSandbox"],
+  "includePlatforms": ["Editor"]
+}

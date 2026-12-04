@@ -17,7 +17,7 @@ namespace GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects
 
         [SerializeField] private CardSo cardSo;
         [SerializeField] private int generateCount;
-        [SerializeField] private DeckType targetDeckType = DeckType.Hand;
+        [SerializeField] private DeckType targetDeckType = DeckType.HandDeck;
 
         public GenerateCardEffect()
         {

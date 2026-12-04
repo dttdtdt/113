@@ -16,7 +16,7 @@ namespace GameSystem.CardSystem.Effect.EffectTemplate.InstantEffects
 
         [SerializeField] private DeckType drawDeckType = DeckType.DrawDeck;
         [SerializeField] private int drawCount;
-        [SerializeField] private DeckType targetDeckType = DeckType.Hand;
+        [SerializeField] private DeckType targetDeckType = DeckType.HandDeck;
 
         public DrawEffect()
         {

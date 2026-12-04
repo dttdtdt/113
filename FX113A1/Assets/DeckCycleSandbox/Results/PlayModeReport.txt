@@ -1,0 +1,7 @@
+Deck Cycle Sandbox - Unity Play Mode
+UTC: 2026-12-04T02:44:03.1581643Z
+PASS: 533 assertions; 20 transfer combinations, 16 generation combinations, 12 pile pairs, public insertion/shuffle API, unused source fields, duplicate guards, membership and reset.
+PASS: uGUI generate/transfer buttons and pile labels.
+PASS: Canvas, GraphicRaycaster, InputSystemUIInputModule; pointer raycast reaches a button; Time.frameCount=4
+Preview: real uGUI rendered to 1600x900 RenderTexture (batch-mode visual check).
+Screenshot: saved

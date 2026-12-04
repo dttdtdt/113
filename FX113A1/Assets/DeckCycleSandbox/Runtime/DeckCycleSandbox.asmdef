@@ -1,0 +1,5 @@
+{
+  "name": "DeckCycleSandbox",
+  "references": ["GameSystem", "UnityEngine.UI", "Unity.InputSystem"],
+  "autoReferenced": true
+}
